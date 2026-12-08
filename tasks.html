@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tasks · Checkpoint</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/core.js" data-guard="tasks.view"></script>
+</head>
+<body data-title="Tasks">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" data-testid="sidebar"></aside>
+    <div class="content">
+      <header class="topbar" id="topbar" data-testid="topbar"></header>
+      <main class="main" id="main" data-testid="page-tasks">
+        <div class="page-head">
+          <div>
+            <h2>Tasks</h2>
+            <p>Search, filter and manage your team's work.</p>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn" id="export-btn" data-testid="tasks-export" hidden></button>
+            <button type="button" class="btn btn-primary" id="new-task-btn" data-testid="tasks-new" hidden></button>
+          </div>
+        </div>
+        <section class="card">
+          <div class="toolbar" role="search">
+            <div class="input-icon">
+              <span id="search-icon"></span>
+              <label for="q" class="sr-only">Search tasks</label>
+              <input id="q" type="search" placeholder="Search by title, ID or tag  ( / )" data-search data-testid="tasks-search">
+            </div>
+            <label for="f-status" class="sr-only">Status</label>
+            <select id="f-status" data-testid="filter-status"></select>
+            <label for="f-priority" class="sr-only">Priority</label>
+            <select id="f-priority" data-testid="filter-priority"></select>
+            <label for="f-assignee" class="sr-only">Assignee</label>
+            <select id="f-assignee" data-testid="filter-assignee"></select>
+            <label for="f-due" class="sr-only">Due date</label>
+            <select id="f-due" data-testid="filter-due">
+              <option value="">Any due date</option>
+              <option value="overdue">Overdue</option>
+              <option value="week">Due in 7 days</option>
+              <option value="none">No due date</option>
+            </select>
+            <button type="button" class="btn btn-ghost btn-sm" id="clear-filters" data-testid="filters-clear">Clear</button>
+          </div>
+          <div class="bulkbar" id="bulkbar" data-testid="bulk-bar" hidden>
+            <strong id="bulk-count" data-testid="bulk-count"></strong>
+            <label for="bulk-status" class="sr-only">Change status</label>
+            <select id="bulk-status" data-testid="bulk-status"></select>
+            <button type="button" class="btn btn-sm" id="bulk-apply" data-testid="bulk-apply">Apply</button>
+            <button type="button" class="btn btn-sm btn-danger" id="bulk-delete" data-testid="bulk-delete">Delete selected</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="bulk-clear" data-testid="bulk-clear">Clear selection</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table" id="tasks-table" data-testid="tasks-table">
+              <thead>
+                <tr>
+                  <th class="col-check" id="th-check"></th>
+                  <th data-sort="id">ID</th>
+                  <th data-sort="title">Title</th>
+                  <th data-sort="status">Status</th>
+                  <th data-sort="priority">Priority</th>
+                  <th data-sort="assignee">Assignee</th>
+                  <th data-sort="dueDate">Due</th>
+                  <th class="col-actions"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="tasks-body"></tbody>
+            </table>
+          </div>
+          <div class="empty" id="tasks-empty" data-testid="tasks-empty" hidden></div>
+          <div class="pager" id="pager" data-testid="pagination"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="js/task-form.js"></script>
+  <script src="js/pages/tasks.js"></script>
+</body>
+</html>

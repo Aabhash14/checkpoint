@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile · Checkpoint</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/core.js" data-guard="auth"></script>
+</head>
+<body data-title="Profile">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" data-testid="sidebar"></aside>
+    <div class="content">
+      <header class="topbar" id="topbar" data-testid="topbar"></header>
+      <main class="main" id="main" data-testid="page-profile">
+        <section class="card" style="margin-bottom:16px">
+          <div class="card-body" id="profile-head" data-testid="profile-summary"></div>
+        </section>
+        <div class="grid grid-2">
+          <section class="card">
+            <div class="card-head"><h2>Personal details</h2></div>
+            <form class="card-body" id="profile-form" novalidate data-testid="profile-form">
+              <div class="field">
+                <label for="p-name">Full name</label>
+                <input id="p-name" maxlength="60" autocomplete="name" data-testid="profile-name">
+              </div>
+              <div class="field">
+                <label for="p-email">Email</label>
+                <input id="p-email" type="email" autocomplete="email" data-testid="profile-email">
+              </div>
+              <button type="submit" class="btn btn-primary" data-testid="profile-save">Save changes</button>
+            </form>
+          </section>
+          <section class="card">
+            <div class="card-head"><h2>Change password</h2></div>
+            <form class="card-body" id="password-form" novalidate data-testid="password-form">
+              <div class="field">
+                <label for="pw-current">Current password</label>
+                <input id="pw-current" type="password" autocomplete="current-password" data-testid="password-current">
+              </div>
+              <div class="field">
+                <label for="pw-new">New password</label>
+                <input id="pw-new" type="password" autocomplete="new-password" data-testid="password-new">
+                <div class="strength" id="strength" data-score="0" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              </div>
+              <div class="field">
+                <label for="pw-confirm">Confirm new password</label>
+                <input id="pw-confirm" type="password" autocomplete="new-password" data-testid="password-confirm">
+              </div>
+              <button type="submit" class="btn btn-primary" data-testid="password-save">Update password</button>
+            </form>
+          </section>
+        </div>
+        <section class="card" style="margin-top:16px" data-testid="my-permissions">
+          <div class="card-head"><h2>What you can do</h2><span id="perm-count" class="muted small"></span></div>
+          <div class="card-body"><ul class="perm-list" id="perm-list"></ul></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="js/pages/profile.js"></script>
+</body>
+</html>

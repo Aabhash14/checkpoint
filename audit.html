@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audit log · Checkpoint</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/core.js" data-guard="audit.view"></script>
+</head>
+<body data-title="Audit log">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" data-testid="sidebar"></aside>
+    <div class="content">
+      <header class="topbar" id="topbar" data-testid="topbar"></header>
+      <main class="main" id="main" data-testid="page-audit">
+        <div class="page-head">
+          <div>
+            <h2>Audit log</h2>
+            <p>Every sign-in, change and blocked action, newest first.</p>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn" id="export-audit" data-testid="audit-export"></button>
+            <button type="button" class="btn btn-danger" id="clear-audit" data-testid="audit-clear">Clear log</button>
+          </div>
+        </div>
+        <section class="card">
+          <div class="toolbar" role="search">
+            <div class="input-icon">
+              <span id="search-icon"></span>
+              <label for="q" class="sr-only">Search audit log</label>
+              <input id="q" type="search" placeholder="Search details  ( / )" data-search data-testid="audit-search">
+            </div>
+            <label for="f-type" class="sr-only">Event type</label>
+            <select id="f-type" data-testid="filter-audit-type">
+              <option value="">All events</option>
+              <option value="auth">Sign-in &amp; sessions</option>
+              <option value="task">Tasks</option>
+              <option value="user">Users</option>
+              <option value="role">Roles</option>
+              <option value="access">Access denied</option>
+              <option value="system">System</option>
+            </select>
+            <label for="f-user" class="sr-only">User</label>
+            <select id="f-user" data-testid="filter-audit-user"></select>
+          </div>
+          <div class="table-wrap">
+            <table class="table" data-testid="audit-table">
+              <thead><tr><th>When</th><th>User</th><th>Event</th><th>Details</th></tr></thead>
+              <tbody id="audit-body"></tbody>
+            </table>
+          </div>
+          <div class="empty" id="audit-empty" data-testid="audit-empty" hidden></div>
+          <div class="pager" id="pager" data-testid="pagination"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="js/pages/audit.js"></script>
+</body>
+</html>

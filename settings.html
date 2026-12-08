@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · Checkpoint</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/core.js" data-guard="auth"></script>
+</head>
+<body data-title="Settings">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" data-testid="sidebar"></aside>
+    <div class="content">
+      <header class="topbar" id="topbar" data-testid="topbar"></header>
+      <main class="main" id="main" data-testid="page-settings">
+        <form id="settings-form" novalidate data-testid="settings-form">
+          <section class="card">
+            <div class="card-head"><h2>Appearance</h2></div>
+            <div class="card-body" style="padding-top:0;padding-bottom:0">
+              <div class="settings-row">
+                <div><div class="label" id="theme-label">Theme</div><p>Applies right away on this device.</p></div>
+                <div class="segmented" role="radiogroup" aria-labelledby="theme-label">
+                  <label><input type="radio" name="theme" value="light" data-testid="theme-light"><span>Light</span></label>
+                  <label><input type="radio" name="theme" value="dark" data-testid="theme-dark"><span>Dark</span></label>
+                  <label><input type="radio" name="theme" value="system" data-testid="theme-system"><span>System</span></label>
+                </div>
+              </div>
+              <div class="settings-row">
+                <div><div class="label" id="density-label">Density</div><p>Compact shows more rows on screen.</p></div>
+                <div class="segmented" role="radiogroup" aria-labelledby="density-label">
+                  <label><input type="radio" name="density" value="comfortable" data-testid="density-comfortable"><span>Comfortable</span></label>
+                  <label><input type="radio" name="density" value="compact" data-testid="density-compact"><span>Compact</span></label>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-head"><h2>Preferences</h2></div>
+            <div class="card-body" style="padding-top:0;padding-bottom:0">
+              <div class="settings-row">
+                <div><label class="label" for="page-size">Rows per page</label><p>Used by the Tasks, Users and Audit log tables.</p></div>
+                <select id="page-size" data-testid="setting-page-size">
+                  <option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="50">50</option>
+                </select>
+              </div>
+              <div class="settings-row">
+                <div><label class="label" for="session-timeout">Sign out after inactivity</label><p>Ignored when you signed in with "Remember me".</p></div>
+                <select id="session-timeout" data-testid="setting-session-timeout">
+                  <option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option>
+                </select>
+              </div>
+              <div class="settings-row">
+                <div><div class="label">In-app notifications</div><p>Get notified when someone assigns or comments on your tasks.</p></div>
+                <label class="switch"><input type="checkbox" id="notifications" data-testid="setting-notifications"><span class="track"></span><span class="sr-only">In-app notifications</span></label>
+              </div>
+            </div>
+          </section>
+          <div class="actions" style="margin-top:16px">
+            <button type="submit" class="btn btn-primary" data-testid="settings-save">Save settings</button>
+            <button type="button" class="btn" id="clear-notifs" data-testid="settings-clear-notifications">Clear my notifications</button>
+          </div>
+        </form>
+        <section class="card" id="danger-zone" style="margin-top:24px" data-testid="danger-zone" hidden>
+          <div class="card-head"><h2>Danger zone</h2></div>
+          <div class="card-body" style="padding-top:0;padding-bottom:0">
+            <div class="settings-row">
+              <div><div class="label">Reset demo data</div><p>Deletes every change and restores the original users, tasks and permissions. Everyone is signed out.</p></div>
+              <button type="button" class="btn btn-danger" id="reset-data" data-testid="reset-demo-data">Reset demo data</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="js/pages/settings.js"></script>
+</body>
+</html>

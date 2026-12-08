@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports · Checkpoint</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/core.js" data-guard="reports.view"></script>
+</head>
+<body data-title="Reports">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" data-testid="sidebar"></aside>
+    <div class="content">
+      <header class="topbar" id="topbar" data-testid="topbar"></header>
+      <main class="main" id="main" data-testid="page-reports">
+        <div class="page-head">
+          <div>
+            <h2>Reports</h2>
+            <p>How the team is doing, based on tasks created in the selected period.</p>
+          </div>
+          <div class="actions">
+            <label for="range" class="sr-only">Period</label>
+            <select id="range" data-testid="report-range" style="width:auto">
+              <option value="7">Last 7 days</option>
+              <option value="30">Last 30 days</option>
+              <option value="90">Last 90 days</option>
+              <option value="all" selected>All time</option>
+            </select>
+            <button type="button" class="btn" id="export-report" data-testid="report-export"></button>
+          </div>
+        </div>
+        <div class="stats" id="kpis" data-testid="report-kpis"></div>
+        <div class="grid grid-2">
+          <section class="card" data-testid="chart-status">
+            <div class="card-head"><h2>Tasks by status</h2></div>
+            <div class="card-body"><div class="bars" id="chart-status"></div></div>
+          </section>
+          <section class="card" data-testid="chart-priority">
+            <div class="card-head"><h2>Open tasks by priority</h2></div>
+            <div class="card-body"><div class="bars" id="chart-priority"></div></div>
+          </section>
+        </div>
+        <section class="card" style="margin-top:16px">
+          <div class="card-head"><h2>Workload by person</h2></div>
+          <div class="table-wrap">
+            <table class="table" data-testid="workload-table">
+              <thead><tr><th>Person</th><th>Total</th><th>Open</th><th>Done</th><th>Overdue</th><th style="width:30%">Completion</th></tr></thead>
+              <tbody id="workload"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="js/pages/reports.js"></script>
+</body>
+</html>

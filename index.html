@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Checkpoint</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/core.js" data-guard="guest"></script>
+</head>
+<body>
+  <main class="auth-page" data-testid="page-login">
+    <div class="auth-wrap">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">CP</span><span>Checkpoint</span></a>
+      <div class="card auth-card">
+        <h1>Sign in</h1>
+        <p>Welcome back. Sign in to manage your team's tasks.</p>
+
+        <div id="login-alert" class="alert" role="alert" data-testid="login-alert" hidden></div>
+
+        <form id="login-form" novalidate data-testid="login-form">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="username" placeholder="you@company.com" data-testid="login-email">
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-group">
+              <input id="password" name="password" type="password" autocomplete="current-password" data-testid="login-password">
+              <button type="button" class="icon-btn" data-toggle-password="password" aria-label="Show password" aria-pressed="false" data-testid="toggle-password"></button>
+            </div>
+          </div>
+          <div class="row-between">
+            <label class="check"><input type="checkbox" id="remember" data-testid="login-remember"> Remember me</label>
+            <a href="forgot-password.html" data-testid="forgot-password-link">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="login-submit" data-testid="login-submit">Sign in</button>
+        </form>
+        <p class="auth-foot">New here? <a href="register.html" data-testid="register-link">Create an account</a></p>
+      </div>
+
+      <details class="card demo" data-testid="demo-accounts" open>
+        <summary>Demo accounts</summary>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Role</th><th>Email</th><th>Password</th><th></th></tr></thead>
+            <tbody id="demo-rows"></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </main>
+  <script src="js/pages/auth.js"></script>
+</body>
+</html>

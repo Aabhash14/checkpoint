@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task details · Checkpoint</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/core.js" data-guard="tasks.view"></script>
+</head>
+<body data-title="Task details">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" data-testid="sidebar"></aside>
+    <div class="content">
+      <header class="topbar" id="topbar" data-testid="topbar"></header>
+      <main class="main" id="main" data-testid="page-task-detail">
+        <a href="tasks.html" class="btn btn-ghost btn-sm" id="back-link" data-testid="back-to-tasks" style="margin-bottom:12px"></a>
+        <div id="task-root"></div>
+      </main>
+    </div>
+  </div>
+  <script src="js/task-form.js"></script>
+  <script src="js/pages/task.js"></script>
+</body>
+</html>

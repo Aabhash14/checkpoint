@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Checkpoint</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/core.js" data-guard="dashboard.view"></script>
+</head>
+<body data-title="Dashboard">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" data-testid="sidebar"></aside>
+    <div class="content">
+      <header class="topbar" id="topbar" data-testid="topbar"></header>
+      <main class="main" id="main" data-testid="page-dashboard">
+        <div class="page-head">
+          <div>
+            <h2 id="greeting" data-testid="dashboard-greeting">Welcome</h2>
+            <p id="role-line" data-testid="dashboard-role"></p>
+          </div>
+          <div class="actions" id="quick-actions" data-testid="quick-actions"></div>
+        </div>
+        <div class="stats" id="stats" data-testid="dashboard-stats"></div>
+        <div class="grid grid-3">
+          <section class="card" data-testid="my-tasks">
+            <div class="card-head"><h2>My open tasks</h2><a href="tasks.html?assignee=me" class="small" data-testid="my-tasks-view-all">View all</a></div>
+            <ul class="list" id="my-tasks"></ul>
+          </section>
+          <section class="card" data-testid="status-breakdown">
+            <div class="card-head"><h2>Tasks by status</h2></div>
+            <div class="card-body"><div class="bars" id="status-bars"></div></div>
+          </section>
+        </div>
+        <section class="card" style="margin-top:16px" data-testid="recent-activity">
+          <div class="card-head"><h2>Recently updated</h2></div>
+          <ul class="list" id="recent"></ul>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="js/pages/dashboard.js"></script>
+</body>
+</html>

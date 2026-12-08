@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Users · Checkpoint</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/core.js" data-guard="users.view"></script>
+</head>
+<body data-title="Users">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" data-testid="sidebar"></aside>
+    <div class="content">
+      <header class="topbar" id="topbar" data-testid="topbar"></header>
+      <main class="main" id="main" data-testid="page-users">
+        <div class="page-head">
+          <div>
+            <h2>Users</h2>
+            <p id="users-sub">Everyone with access to Checkpoint.</p>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn" id="export-users" data-testid="users-export"></button>
+            <button type="button" class="btn btn-primary" id="new-user-btn" data-testid="users-new" hidden></button>
+          </div>
+        </div>
+        <div id="readonly-note"></div>
+        <section class="card">
+          <div class="toolbar" role="search">
+            <div class="input-icon">
+              <span id="search-icon"></span>
+              <label for="q" class="sr-only">Search users</label>
+              <input id="q" type="search" placeholder="Search by name or email  ( / )" data-search data-testid="users-search">
+            </div>
+            <label for="f-role" class="sr-only">Role</label>
+            <select id="f-role" data-testid="filter-role"></select>
+            <label for="f-state" class="sr-only">Status</label>
+            <select id="f-state" data-testid="filter-user-status">
+              <option value="">Any status</option>
+              <option value="active">Active</option>
+              <option value="disabled">Disabled</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="table" id="users-table" data-testid="users-table">
+              <thead>
+                <tr>
+                  <th data-sort="name">Name</th>
+                  <th data-sort="role">Role</th>
+                  <th data-sort="status">Status</th>
+                  <th data-sort="lastLogin">Last sign-in</th>
+                  <th data-sort="createdAt">Joined</th>
+                  <th class="col-actions" id="th-actions"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="users-body"></tbody>
+            </table>
+          </div>
+          <div class="empty" id="users-empty" data-testid="users-empty" hidden></div>
+          <div class="pager" id="pager" data-testid="pagination"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="js/pages/users.js"></script>
+</body>
+</html>

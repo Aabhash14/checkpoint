@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Access denied · Checkpoint</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/core.js" data-guard="auth"></script>
+</head>
+<body data-title="Access denied">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" data-testid="sidebar"></aside>
+    <div class="content">
+      <header class="topbar" id="topbar" data-testid="topbar"></header>
+      <main class="main" id="main" data-testid="page-forbidden">
+        <div class="error-page">
+          <div>
+            <div class="error-code">403</div>
+            <h2 style="font-size:1.4rem;margin:12px 0 6px" data-testid="forbidden-title">You don't have access to this page</h2>
+            <p class="muted" id="forbidden-msg" data-testid="forbidden-message"></p>
+            <div class="actions" style="justify-content:center;margin-top:16px">
+              <a href="dashboard.html" class="btn btn-primary" data-testid="forbidden-home">Go to dashboard</a>
+              <a href="profile.html" class="btn" data-testid="forbidden-permissions">See my permissions</a>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/pages/forbidden.js"></script>
+</body>
+</html>

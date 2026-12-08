@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account · Checkpoint</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/core.js" data-guard="guest"></script>
+</head>
+<body>
+  <main class="auth-page" data-testid="page-register">
+    <div class="auth-wrap">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">CP</span><span>Checkpoint</span></a>
+      <div class="card auth-card">
+        <h1>Create your account</h1>
+        <p>New accounts start with the <strong>Viewer</strong> role. An admin can give you more access.</p>
+
+        <div id="register-alert" class="alert" role="alert" data-testid="register-alert" hidden></div>
+
+        <form id="register-form" novalidate data-testid="register-form">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" autocomplete="name" maxlength="60" data-testid="register-name">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" data-testid="register-email">
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-group">
+              <input id="password" name="password" type="password" autocomplete="new-password" data-testid="register-password">
+              <button type="button" class="icon-btn" data-toggle-password="password" aria-label="Show password" aria-pressed="false" data-testid="toggle-password"></button>
+            </div>
+            <div class="strength" id="strength" data-score="0" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <p class="hint" id="strength-label" data-testid="password-strength">8+ characters with upper and lower case, a number and a symbol.</p>
+          </div>
+          <div class="field">
+            <label for="confirm">Confirm password</label>
+            <input id="confirm" name="confirm" type="password" autocomplete="new-password" data-testid="register-confirm">
+          </div>
+          <div class="field">
+            <label class="check"><input type="checkbox" id="terms" data-testid="register-terms"> I agree to the terms of use</label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="register-submit" data-testid="register-submit">Create account</button>
+        </form>
+        <p class="auth-foot">Already have an account? <a href="index.html" data-testid="login-link">Sign in</a></p>
+      </div>
+    </div>
+  </main>
+  <script src="js/pages/auth.js"></script>
+</body>
+</html>
